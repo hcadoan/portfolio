@@ -10,12 +10,14 @@ export const skillGroups = [
       { name: 'CSS', icon: images.css },
       { name: 'SCSS', icon: images.scss },
       { name: 'Bootstrap', icon: images.bootstrap },
+      { name: 'Material UI', icon: images.materialui },
     ],
   },
   {
-    title: 'Desktop and Android apps',
+    title: 'Desktop and mobile apps',
     items: [
       { name: 'Electron', icon: images.electron },
+      { name: 'Flutter', icon: images.flutter },
       { name: 'Java', icon: images.java },
     ],
   },

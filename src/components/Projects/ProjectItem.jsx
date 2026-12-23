@@ -45,18 +45,22 @@ function ProjectItem({ project, wide }) {
             <li key={tech}>{tech}</li>
           ))}
         </ul>
-        <div className={cx('links')}>
-          {linkPreview && (
-            <a href={linkPreview} target="_blank" rel="noreferrer" aria-label={`Live preview of ${title}`}>
-              <FiExternalLink aria-hidden="true" />
-              Live preview
-            </a>
-          )}
-          <a href={linkCode} target="_blank" rel="noreferrer" aria-label={`View code for ${title}`}>
-            <FaGithub aria-hidden="true" />
-            View code
-          </a>
-        </div>
+        {(linkPreview || linkCode) && (
+          <div className={cx('links')}>
+            {linkPreview && (
+              <a href={linkPreview} target="_blank" rel="noreferrer" aria-label={`Live preview of ${title}`}>
+                <FiExternalLink aria-hidden="true" />
+                Live preview
+              </a>
+            )}
+            {linkCode && (
+              <a href={linkCode} target="_blank" rel="noreferrer" aria-label={`View code for ${title}`}>
+                <FaGithub aria-hidden="true" />
+                View code
+              </a>
+            )}
+          </div>
+        )}
       </Reveal>
     </article>
   );

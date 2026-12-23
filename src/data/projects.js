@@ -1,3 +1,4 @@
+import bachkhoaict from '../assets/projects/bachkhoaict.webp';
 import trebig from '../assets/projects/trebig.webp';
 import farmstay from '../assets/projects/farmstay.webp';
 import shopee from '../assets/projects/shopee.webp';
@@ -6,7 +7,23 @@ import suitcase from '../assets/projects/suitcase.webp';
 
 // platforms: used by the filter above the project grid
 // tone: background of the image panel (blue | sky | mist | ink)
+// linkPreview and linkCode are optional
 export const projects = [
+  {
+    id: 'bachkhoaict',
+    title: 'BachKhoaICT',
+    description: 'Mobile app for managing Android media players and what they play.',
+    points: [
+      'Adds devices by ID and assigns them to users, with admin and user roles',
+      'Uploads and deletes media, and controls playback remotely',
+      'Schedules when media plays',
+    ],
+    techs: ['Flutter', 'Cubit', 'MQTT Client', 'Firebase'],
+    platforms: ['Mobile'],
+    tone: 'mist',
+    image: bachkhoaict,
+    imageAlt: 'Six BachKhoaICT app screens: profile, dashboard, devices, videos, playback and new schedule',
+  },
   {
     id: 'farmstay',
     title: 'Farmstay',
@@ -17,7 +34,7 @@ export const projects = [
       'Signs users in and protects their accounts',
     ],
     techs: ['Java', 'XML', 'ReactJS'],
-    platforms: ['Web', 'Android'],
+    platforms: ['Web', 'Mobile'],
     tone: 'sky',
     image: farmstay,
     imageAlt: 'Farmstay web login page behind four Android screens showing sensors, devices and farm listings',
@@ -30,7 +47,7 @@ export const projects = [
       'Admin app for managing the applications people use on in-car Android screens, along with users, codes and banners.',
     techs: ['ReactJS', 'Electron', 'JavaScript'],
     platforms: ['Desktop'],
-    tone: 'mist',
+    tone: 'ink',
     image: trebig,
     imageAlt: 'Trebig desktop app sign-in window',
     linkCode: 'https://github.com/hcadoan/react-electron',
@@ -40,7 +57,7 @@ export const projects = [
     title: 'Suitcase luggage management',
     description: 'Android app to add, edit and remove suitcases, and locate each one to help prevent theft.',
     techs: ['Java', 'XML'],
-    platforms: ['Android'],
+    platforms: ['Mobile'],
     tone: 'blue',
     image: suitcase,
     imageAlt: 'Four Android screens: suitcase list, log in, sign up and delete confirmation',
@@ -52,7 +69,7 @@ export const projects = [
     description: 'A rebuild of the Shopee storefront with home, login and registration pages.',
     techs: ['HTML', 'CSS', 'JavaScript'],
     platforms: ['Web'],
-    tone: 'ink',
+    tone: 'mist',
     image: shopee,
     imageAlt: 'Shopee home page in front of the login and registration pages',
     linkPreview: 'https://hcadoan.github.io/shoppe_f8/',

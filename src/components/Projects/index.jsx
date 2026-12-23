@@ -9,7 +9,14 @@ import styles from './Projects.module.scss';
 
 const cx = classNames.bind(styles);
 
-const filters = ['All', 'Web', 'Android', 'Desktop'];
+const filters = ['All', 'Web', 'Mobile', 'Desktop'];
+
+// Full-width rows keep the two-column grid free of gaps: the first project for an odd
+// count, the first and last for an even one. Two projects simply sit side by side.
+const isWide = (index, count) => {
+  if (count % 2 === 1) return index === 0;
+  return count > 2 && (index === 0 || index === count - 1);
+};
 
 function Projects() {
   const [filter, setFilter] = useState('All');
@@ -34,8 +41,7 @@ function Projects() {
         </Reveal>
         <div className={cx('grid')}>
           {visible.map((project, index) => (
-            // An odd count leaves a gap in two columns, so the first project takes the full row.
-            <ProjectItem key={project.id} project={project} wide={index === 0 && visible.length % 2 === 1} />
+            <ProjectItem key={project.id} project={project} wide={isWide(index, visible.length)} />
           ))}
         </div>
         <p className={cx('status')} role="status">

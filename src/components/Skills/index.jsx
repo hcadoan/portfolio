@@ -1,14 +1,15 @@
 import { skillGroups } from '../../data/skills';
+import Reveal from '../Reveal';
 import styles from './Skills.module.scss';
 
 function Skills() {
   return (
     <section id="skills" className={styles.skills}>
       <div className="shell">
-        <h2>What I work with</h2>
+        <Reveal as="h2">What I work with</Reveal>
         <div className={styles.groups}>
           {skillGroups.map(({ title, items }) => (
-            <div key={title} className={styles.group}>
+            <Reveal key={title} className={styles.group}>
               <h3>{title}</h3>
               <ul>
                 {items.map(({ name, icon }) => (
@@ -18,7 +19,7 @@ function Skills() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -18,7 +18,7 @@ function Header() {
       const current = [...sections.map((section) => section.id), 'contact']
         .filter((id) => document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight / 2)
         .pop();
-      setActive(current ?? null);
+      setActive(window.scrollY > 24 && current ? current : null);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -46,7 +46,7 @@ function Header() {
 
   return (
     <header className={cx('header', { solid: scrolled || menuOpen })}>
-      <div className={cx('bar') + ' shell'}>
+      <div className={cx('bar')}>
         <a href="#home" className={cx('brand')} onClick={closeMenu}>
           <Logo size={34} />
           <span>{profile.name}</span>

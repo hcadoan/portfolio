@@ -9,15 +9,18 @@
     width: 46px;
     height: 46px;
     font-size: 19px;
-    background: var(--mist);
+    border-radius: 50%;
+    background: #e3f0ff;
     color: var(--blue);
     transition:
-      background-color 0.18s,
-      color 0.18s;
+      background-color 0.25s,
+      color 0.25s,
+      transform 0.4s var(--ease);
 
     &:hover {
       background: var(--blue);
       color: var(--white);
+      transform: translateY(-4px);
     }
   }
 }

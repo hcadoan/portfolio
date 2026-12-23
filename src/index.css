@@ -3,20 +3,26 @@
   --blue-deep: #0849bd;
   --sky: #16a1ee;
   --sky-soft: #a9d8ff;
-  --mist: #eaf4ff;
+  --mist: #eef6ff;
   --ink: #0a2150;
   --ink-soft: #46598a;
   --white: #fff;
 
-  --font-display: 'Anybody Variable', 'Arial Black', sans-serif;
-  --font-body: 'Onest Variable', system-ui, sans-serif;
+  --font: 'Google Sans Flex Variable', ui-rounded, system-ui, sans-serif;
+
+  --radius-sm: 16px;
+  --radius: 28px;
+  --radius-lg: clamp(32px, 5vw, 64px);
+  --shadow: 0 18px 44px -18px rgba(11, 78, 190, 0.32);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --gutter: clamp(20px, 5vw, 72px);
-  --section: clamp(80px, 11vw, 152px);
-  --header-height: 76px;
+  --section: clamp(72px, 10vw, 140px);
+  --header-height: 88px;
 
   color-scheme: light;
-  font-family: var(--font-body);
+  font-family: var(--font);
+  font-variation-settings: 'ROND' 100;
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
@@ -35,7 +41,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-height);
+  scroll-padding-top: calc(var(--header-height) + 16px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -46,16 +52,14 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
-  font-weight: 800;
-  font-stretch: 115%;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 p {
@@ -107,7 +111,6 @@ button {
   padding-inline: var(--gutter);
 }
 
-/* Buttons stay square-cornered to match the blocks of the HC mark. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -116,15 +119,23 @@ button {
   min-height: 52px;
   padding: 0 26px;
   font-weight: 650;
+  border-radius: 999px;
   background: var(--blue);
   color: var(--white);
+  box-shadow: 0 12px 26px -12px rgba(8, 73, 189, 0.7);
   transition:
-    background-color 0.18s,
-    color 0.18s;
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.35s var(--ease);
 }
 
 .button:hover {
-  background: var(--ink);
+  background: var(--blue-deep);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .button.on-blue {
@@ -133,8 +144,7 @@ button {
 }
 
 .button.on-blue:hover {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--mist);
 }
 
 .on-blue-area :focus-visible {
@@ -149,6 +159,7 @@ button {
   padding: 10px 18px;
   background: var(--white);
   color: var(--ink);
+  border-radius: 999px;
   transform: translateY(-200%);
 }
 
@@ -171,6 +182,7 @@ button {
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

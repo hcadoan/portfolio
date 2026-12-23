@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    translate: 0 32px;
+    transition:
+      opacity 0.8s var(--ease) var(--delay),
+      translate 0.8s var(--ease) var(--delay);
+  }
+
+  .visible {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    translate: none;
+  }
+}

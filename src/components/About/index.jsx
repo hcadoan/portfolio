@@ -1,3 +1,4 @@
+import Reveal from '../Reveal';
 import SocialLinks from '../SocialLinks';
 import styles from './About.module.scss';
 
@@ -20,23 +21,23 @@ function About() {
   return (
     <section id="about-me" className={styles.about}>
       <div className={`${styles.inner} shell`}>
-        <div className={styles.intro}>
+        <Reveal className={styles.intro}>
           <h2>About me</h2>
           <SocialLinks />
-        </div>
+        </Reveal>
         <div>
-          <p className={styles.lead}>
-            I’m Doan Hoang Ca, a final-year student building web, desktop and Android apps. I learn
-            quickly, and I enjoy picking up new technology and putting it to work.
-          </p>
-          <dl className={styles.strengths}>
+          <Reveal as="p" className={styles.lead} delay={80}>
+            I’m Doan Hoang Ca, a final-year student building web, desktop and Android apps. I learn quickly, and I enjoy
+            picking up new technology and putting it to work.
+          </Reveal>
+          <Reveal as="dl" className={styles.strengths} delay={120}>
             {strengths.map(({ title, text }) => (
               <div key={title}>
                 <dt>{title}</dt>
                 <dd>{text}</dd>
               </div>
             ))}
-          </dl>
+          </Reveal>
         </div>
       </div>
     </section>

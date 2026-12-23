@@ -4,7 +4,7 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(256px, 1fr) minmax(0, 2fr);
   gap: 40px clamp(32px, 5vw, 88px);
 }
 

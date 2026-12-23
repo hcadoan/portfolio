@@ -1,27 +1,68 @@
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: min(100svh, 940px);
-  padding-block: calc(var(--header-height) + 32px) clamp(48px, 7vh, 88px);
+  min-height: min(100svh, 920px);
+  padding-block: calc(var(--header-height) + 32px) clamp(56px, 8vh, 96px);
   overflow: clip;
-  background: var(--blue);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: linear-gradient(115deg, #0b5cf0 30%, #146cf3 70%, #1a78f5);
   color: var(--white);
+
+  // Two soft lights drifting behind the logo.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    animation: glow 14s ease-in-out infinite alternate;
+  }
+
+  &::before {
+    right: -14%;
+    top: 34%;
+    width: 56vw;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(110, 208, 255, 0.75), transparent);
+  }
+
+  &::after {
+    left: 22%;
+    bottom: -60%;
+    width: 52vw;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(20, 60, 214, 0.75), transparent);
+    animation-delay: -7s;
+  }
 }
 
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(32px, 5vw, 88px);
+  gap: clamp(32px, 6vw, 104px);
 }
 
 .copy {
+  > * {
+    animation: rise 0.9s var(--ease) backwards;
+  }
+
+  > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
   h1 {
-    font-size: clamp(3rem, 7.1vw, 6.5rem);
-    font-weight: 850;
-    font-stretch: 125%;
-    line-height: 0.94;
-    letter-spacing: -0.03em;
+    font-size: clamp(3rem, 7.4vw, 6.75rem);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.04em;
 
     span {
       display: block;
@@ -31,29 +72,34 @@
 
   p {
     max-width: 34ch;
-    margin-top: 28px;
+    margin-top: 26px;
     font-size: clamp(1.1rem, 1.5vw, 1.35rem);
     line-height: 1.5;
   }
 }
 
 .actions {
+  white-space: nowrap;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 30px;
+  gap: 12px;
   margin-top: 36px;
 }
 
 .call {
-  padding: 10px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
   font-weight: 650;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+  transition: background-color 0.25s;
 
   &:hover {
-    text-decoration-thickness: 4px;
+    background: rgba(255, 255, 255, 0.16);
   }
 }
 
@@ -62,15 +108,63 @@
   --py: 0;
   position: relative;
   justify-self: end;
-  width: min(100%, 72svh, 600px);
+  width: min(100%, 66svh, 540px);
   aspect-ratio: 1;
 }
 
-.block {
+.filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.liquid {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  filter: url('#liquid');
+}
+
+.block,
+.droplet {
   position: absolute;
   background: var(--white);
-  animation: assemble 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: calc(var(--order) * 70ms);
+}
+
+.block {
+  border-radius: 14px;
+  animation: assemble 1.2s var(--ease) backwards;
+  animation-delay: calc(var(--order) * 80ms);
+}
+
+.droplet {
+  left: 0;
+  top: 0;
+  width: 15%;
+  height: 15%;
+  margin: -7.5% 0 0 -7.5%;
+  border-radius: 50%;
+}
+
+// Travels around the outside of the logo. It never rests at the gaps of the H, which would close them.
+.wander {
+  animation: wander 18s ease-in-out infinite;
+}
+
+.pointer {
+  width: 18%;
+  height: 18%;
+  margin: -9% 0 0 -9%;
+  transform: translate(var(--x, 50cqw), var(--y, 50cqh)) scale(0);
+  transition: transform 0.7s var(--ease);
+}
+
+.following .pointer {
+  transform: translate(var(--x), var(--y));
+}
+
+.paused .wander {
+  animation-play-state: paused;
 }
 
 .portrait {
@@ -80,9 +174,11 @@
   width: 31.25%;
   height: 31.25%;
   object-fit: cover;
-  transform: translate(calc(var(--px) * 22%), calc(var(--py) * 22%));
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  animation: arrive 0.5s 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  border-radius: 30%;
+  box-shadow: 0 14px 34px -12px rgba(6, 34, 110, 0.6);
+  transform: translate(calc(var(--px) * 18%), calc(var(--py) * 18%));
+  transition: transform 0.7s var(--ease);
+  animation: arrive 0.9s 0.8s var(--ease) backwards;
 }
 
 @keyframes assemble {
@@ -99,24 +195,51 @@
   }
 }
 
-@media (max-width: 680px) {
-  .hero {
-    min-height: 0;
-    padding-top: calc(var(--header-height) + 28px);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes glow {
+  to {
+    transform: translate(-9%, 5%) scale(1.12);
+  }
+}
+
+@keyframes wander {
+  0%,
+  100% {
+    transform: translate(84cqw, -3cqh);
   }
 
-  .inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+  18% {
+    transform: translate(56cqw, -3cqh);
   }
 
-  .copy h1 {
-    font-size: clamp(2.4rem, 13.4vw, 5.4rem);
+  30% {
+    transform: translate(29cqw, -11cqh);
   }
 
-  .mark {
-    justify-self: start;
-    width: min(100%, 440px);
+  42% {
+    transform: translate(-3cqw, 10cqh);
+  }
+
+  58% {
+    transform: translate(-3cqw, 82cqh);
+  }
+
+  68% {
+    transform: translate(29cqw, 111cqh);
+  }
+
+  80% {
+    transform: translate(70cqw, 103cqh);
+  }
+
+  90% {
+    transform: translate(110cqw, 50cqh);
   }
 }
 
@@ -124,5 +247,55 @@
   .hero {
     min-height: 0;
     padding-block: calc(var(--header-height) + 40px) 72px;
+  }
+}
+
+@media (max-width: 860px) {
+  .liquid {
+    filter: url('#liquid-small');
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding-block: calc(var(--header-height) + 28px) 52px;
+
+    // Keeps the light behind the logo, clear of the buttons.
+    &::before {
+      top: 58%;
+      width: 90vw;
+    }
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .copy {
+    text-align: center;
+
+    h1 {
+      font-size: clamp(2.9rem, 16vw, 5.4rem);
+    }
+
+    p {
+      margin: 18px auto 0;
+      font-size: 1.08rem;
+    }
+  }
+
+  .actions {
+    margin-top: 26px;
+
+    > * {
+      flex: 1 1 auto;
+      padding-inline: 14px;
+    }
+  }
+
+  .mark {
+    justify-self: center;
+    width: min(76%, 320px);
   }
 }

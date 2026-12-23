@@ -1,10 +1,8 @@
 function Logo({ size = 32 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 320 320" fill="currentColor" aria-hidden="true">
-      <path
-        fillRule="evenodd"
-        d="M0 0h80v120h30V0h210v80H190v160h130v80H110V200H80v120H0zM220 110h100v100h-30v-20h-40v20h-30zM250 140v20h40v-20z"
-      />
+    <svg width={size} height={size} viewBox="0 0 320 320" fill="currentColor" stroke="currentColor" strokeLinejoin="round" aria-hidden="true">
+      <path strokeWidth="36" d="M18 18h44v120h66V18h174v44H172v196h130v44H128V182H62v120H18z" />
+      <path strokeWidth="16" fillRule="evenodd" d="M228 118h84v84h-14v-20h-56v20h-14zM242 132v36h56v-36z" />
     </svg>
   );
 }

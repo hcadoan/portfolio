@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource-variable/anybody/standard.css';
-import '@fontsource-variable/onest/index.css';
+import '@fontsource-variable/google-sans-flex/rond.css';
 import './index.css';
 import App from './App.jsx';
 

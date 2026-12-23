@@ -1,0 +1,128 @@
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 940px);
+  padding-block: calc(var(--header-height) + 32px) clamp(48px, 7vh, 88px);
+  overflow: clip;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+}
+
+.copy {
+  h1 {
+    font-size: clamp(3rem, 7.1vw, 6.5rem);
+    font-weight: 850;
+    font-stretch: 125%;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+
+    span {
+      display: block;
+      white-space: nowrap;
+    }
+  }
+
+  p {
+    max-width: 34ch;
+    margin-top: 28px;
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.5;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 30px;
+  margin-top: 36px;
+}
+
+.call {
+  padding: 10px 0;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+.mark {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  justify-self: end;
+  width: min(100%, 72svh, 600px);
+  aspect-ratio: 1;
+}
+
+.block {
+  position: absolute;
+  background: var(--white);
+  animation: assemble 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--order) * 70ms);
+}
+
+.portrait {
+  position: absolute;
+  left: 68.75%;
+  top: 34.375%;
+  width: 31.25%;
+  height: 31.25%;
+  object-fit: cover;
+  transform: translate(calc(var(--px) * 22%), calc(var(--py) * 22%));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: arrive 0.5s 0.75s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y));
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    min-height: 0;
+    padding-top: calc(var(--header-height) + 28px);
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .copy h1 {
+    font-size: clamp(2.4rem, 13.4vw, 5.4rem);
+  }
+
+  .mark {
+    justify-self: start;
+    width: min(100%, 440px);
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .hero {
+    min-height: 0;
+    padding-block: calc(var(--header-height) + 40px) 72px;
+  }
+}

@@ -1,0 +1,23 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    font-size: 19px;
+    background: var(--mist);
+    color: var(--blue);
+    transition:
+      background-color 0.18s,
+      color 0.18s;
+
+    &:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+  }
+}

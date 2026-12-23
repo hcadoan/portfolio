@@ -8,6 +8,8 @@ import javascript from '../assets/logo-javascript.svg';
 import npm from '../assets/npm-icon-svgrepo-com.svg';
 import scss from '../assets/scss-svgrepo-com.svg';
 import html from '../assets/html-icon.svg';
+import flutter from '../assets/flutter.svg';
+import materialui from '../assets/material-ui.webp';
 import vite from '../assets/vite-svgrepo-com.svg';
 
 const images = {
@@ -22,6 +24,8 @@ const images = {
   scss: scss,
   html: html,
   vite: vite,
+  flutter: flutter,
+  materialui: materialui,
 };
 
 export default images;

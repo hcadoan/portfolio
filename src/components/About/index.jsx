@@ -13,7 +13,7 @@ const strengths = [
   },
   {
     title: 'Comfortable beyond the browser',
-    text: 'Android apps in Java, desktop apps with Electron, on Linux (Ubuntu) or Windows.',
+    text: 'Mobile apps with Flutter and Java, desktop apps with Electron, on Linux (Ubuntu) or Windows.',
   },
 ];
 
@@ -27,7 +27,7 @@ function About() {
         </Reveal>
         <div>
           <Reveal as="p" className={styles.lead} delay={80}>
-            I’m Doan Hoang Ca, a final-year student building web, desktop and Android apps. I learn quickly, and I enjoy
+            I’m Doan Hoang Ca, a front-end developer building web, desktop and mobile apps. I learn quickly, and I enjoy
             picking up new technology and putting it to work.
           </Reveal>
           <Reveal as="dl" className={styles.strengths} delay={120}>

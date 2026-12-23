@@ -1,8 +1,24 @@
-# React + Vite
+# Hoang Ca portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React, Vite and SCSS modules. Live at https://hcadoan.github.io/portfolio/
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # local development
+npm run lint
+npm run build
+npm run deploy   # build and publish to GitHub Pages
+```
+
+## Editing content
+
+| What | Where |
+| --- | --- |
+| Name, phone, email, contact form endpoint | `src/data/profile.js` |
+| Projects | `src/data/projects.js` (images in `src/assets/projects`) |
+| Skills | `src/data/skills.js` |
+| About me text | `src/components/About/index.jsx` |
+| Social links | `src/components/SocialLinks/index.jsx` |
+| Colors and fonts | `src/index.css` |

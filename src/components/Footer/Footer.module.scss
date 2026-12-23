@@ -1,0 +1,25 @@
+.footer {
+  padding-block: 40px;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 750;
+  font-stretch: 115%;
+
+  svg {
+    color: var(--blue);
+  }
+}
